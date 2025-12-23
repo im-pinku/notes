@@ -1,0 +1,251 @@
+Variable and Operators
+
+the next step to make web interactive is Javascript
+<script src="javascript.js"></script>
+
+
+Variable
+
+        building block of any program.  storage container for data.
+
+
+        declar using let keyword.
+        
+        let firstName = pinku
+        let lastName = the13
+
+        reassignning to the variable also possible
+
+        let age =1;
+        let age =2;
+
+        Use const for something that u don't reassign 
+        - [ const ]- which can't be reassign
+        - [ let ] - which cann be reassign
+
+Number
+        PEMDAS / BEMDAS
+
+
+----------------------
+
+variable store data 
+        named storage for data
+        -[let]- keyword 
+        let message ;
+                // we created the message .
+                we declare the message as variable.
+        message = ' hello '
+
+        string is stored in memory area related to the variable 
+        can access the variable message by using variable name which is message.
+
+        Variable Naming
+                name must contain letter .digit symbol and $ _
+                Case matter,
+                non latin are usable but not recommended.
+                Reserved name , such as let const ...
+
+        const
+        upper const
+
+        Name Thing Right
+
+        use human readable names 
+
+Javascript Arithmetic Operators
+
+                +       addition
+                -       subtraction
+                *       mulitplication
+                **      expoentiation
+                /       division
+                %       modular
+                ++      increasement
+                --      Decrement
+
+Arithmetic Operation
+
+                Operator and Operands .
+
+Number Types 
+                have only one type 
+                can be with or without decimals
+
+                always 64 floating point 
+
+                Integer Precision
+
+                        upto 15 digit 
+                        x9
+                        xx9 will be xxx0
+
+                Floating Precision
+                        
+                        upto 17 ,
+                        not always 100% accurate .
+                        multiply and divide.
+                        0.1 + 0.3
+                        (0.1*10 + 0.3*10 )/10  
+
+Basic math in javascript number and Operators
+
+                add , subtract , divide
+
+                Type of number  
+                        one type , Number 
+
+                another is bigInt ,
+
+                number are typed in with no quote .
+                let variableName = 12 ;
+
+        Converting to number data type
+                Number( variable )
+
+        Arithmetic Operator
+                + addition
+                - subtraction
+                * mulitplication
+                / division
+                % remainder
+                ** Exponent
+
+        Operator precedence 
+                left to right 
+                put paeentheses to be dealt with first. 
+
+        increasement and Decrement
+                ++ , --
+
+        Assignment Operators
+                =
+                it assign the variable on the left the value stated on the right
+                += addition Assignment
+                -= subtraction Assignment
+                *= mulitplication Assignment
+                /= division Assignment
+
+        Comparison Operator
+
+                ===     strict equality
+                !==     strict-non-equality
+                <       less than
+                >       greater than
+                <=      less or equal
+                >=      greater or equal
+
+        
+        Basic operator, maths
+
+                Operand - what operator are apply to.
+                5 * 2
+                left Operand is 5 and right is 2 
+                some call argument
+
+                let x = 2 ;
+                x = -x ;
+                alert(x)  unary negation 
+
+                let y = 3; x = 1;
+                alert ( y - x ) 
+
+        Maths 
+                + - * / 
+                        % **
+
+                        remainder of  3 / 2 is 1 
+                        ** 10 to the power of 2 is 100
+        
+        String Concatenation with binary
+
+                        let s = "my" + " string"
+                        alert(s)
+                        
+                        if operand is string , the other one convert to string ,
+                        alert ( 2 + 2 + "1 ") / 221
+                        alert ("1" +2 +2  )     /122
+
+                        binary + work such in that way
+                        but other operator such as - work as it intended by Converting
+                        "6"/"3" is 2 
+
+        Numeric conversion , 
+                        unary+
+                        if apply to single value , doesn't do anything but 
+                        unary plus convert into number
+
+                        let x = 1 ;
+                        alert (+x)
+                        +" " / 0
+                        +true / 1
+                        
+                let car = 3
+                let bike = 2
+                alert ( car + bike) will 32 in string data type
+                alert ( +cat + +bike) will 5 in string
+
+                x = +-1 seem work in my test 
+
+        Operator precedence
+
+                        1 + 2 * 2 
+                        = also an operator
+                        x = 2 * 2 + 1 
+                        x = 5
+                
+                Assignment return value
+                        all operator return value .
+                        x = value , write the value to x  and it return it .
+
+                        Chaining Assignment
+                        let a , b, c ;
+                        a = b = c =2 +2 ;
+                        a =4 
+                        b =4 
+                        c =4 
+                        from right to left.
+
+
+                Modify-in-place
+                        let n = 2;
+                        n = n + 5;
+                        n = n *2 ;
+                        14 
+                
+                increasement / decreasement
+                
+                increase or decrease the value by one
+                ++
+                --
+
+                counter = 2
+                counter++; // counter = counter + 1 ;
+                
+
+        BitWise operator
+
+                        32 bit integer and work on level of binary representation
+                        AND &
+                        OR |
+                        XOR ^
+                        NOT ~
+                        left shift <<
+                        right shift >>
+                        zero full right shift >>>
+                        rarely used 
+        
+        Comma ,
+                        rarest and most unusual operator
+                        has a very low precedence
+                        a = (1 + 2 , 3 +4 )
+                        it will console ( 3 , 7) .
+                        a = 1 + 2 , 3 + 4 
+                        it will be store 3 which is result of 1 +2 to a but return 7 from 3+4  
+
+
+        the postfix and prefix 
+                        ++value [new value]
+                        value++ [oldvalue]
+
+        type conversion

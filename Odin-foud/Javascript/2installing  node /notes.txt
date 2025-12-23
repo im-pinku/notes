@@ -1,0 +1,14 @@
+that allow u to run js outside of the browser , NODE js 
+node version manager , NVM 
+npm to install various lib and stuff.
+
+sudo apt install curl
+
+sudo apt update && sudo apt upgrade
+
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+
+
+nvm install --lts
+nvm use --lts
+

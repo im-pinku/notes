@@ -1,0 +1,204 @@
+>ODIN>
+                    Knowing how to use dev tool is a must have skillset.
+                    debugging and so on.
+                    
+>developer chrome >
+                    invalid syntex are cross out.
+                    same as overwritten. but not warnning .
+
+                    CSS feature reference .
+                    
+                    Element panel lto change the CSS of one element 
+                    highlight in blue 
+                    clicking select an element 
+
+                View CSS
+                    
+                    Navigate with links
+                    Styles 
+                        minefield {...}
+
+                        > MDN Using CSS custom properties  >
+
+                            >CSS variables or cascading variables<
+                                custom properties : prefixed with -- example-name , can be used in other declaration using var()
+                                    --some-keyword : left ;
+                                    --some-color   : #123123;
+                                     custom properties are case sensitive .
+                                     <<
+                        > @properties <
+                            part of the css houdini set of api.
+                            allow developer to define css cusom properties
+                            properties checking and constraining .
+                             @properties represent the a custom properties registration .
+
+                             @properties --rotation {
+                                syntex : "<angel>";
+                                inherits: false ;
+                                initial-values : 45 deg;
+                             }
+                             //case sensitive 
+
+                             Descriptors 
+
+                             syntex             -    descripted the allowed value type of registered custom properties
+                             inherits           -    A boolean value that control whether the custom property registration by @properties inherits by default .
+                             initial-value      -    A value sets the starting value for property
+
+                             Desciption
+
+                                Following condition must be met for  the @property rule to be valid.
+                                @property must be include both syntex and inherits Descriptors.if either missing , the entire @property is invalid and ignored.
+                                initial-value Descriptor is optional , if initial-value is required but omitted ,  the entire @property is invalid and ignored.
+                                If syntex descriptor is not a universal syntex defination , initial-value has to be computationally indepedent . 
+                                 1 inches always 96 pixel which is global values . but em and stuff have dependence on their parent .
+                                Unknow descriptor are invalid and ignored. but do not invalid the property value.
+
+                            Formal syntex
+                                @property =
+                                    @property <custom-property-name> { <declaration-list> }
+                                
+                                Example  creation
+                                    --item-size
+                                    --item-color
+                                        html
+                                    <div class="container">
+                                    <div class="item one">Item one</div>
+                                    <div class="item two">Item two</div>
+                                    <div class="item three">Item three</div>
+                                    </div>
+                                        css
+                                    @property --item-size {
+                                    syntax: "<percentage>";
+                                    inherits: true;
+                                    initial-value: 40%;
+                                    }
+                                        JS
+                                    window.CSS.registerProperty({
+                                    name: "--item-color",
+                                    syntax: "<color>",
+                                    inherits: false,
+                                    initialValue: "aqua",
+                                    });
+                                    definning the --item-size  (css), and --item-color(using js)
+
+                                    *decided to stop since it a complex and i don't want to deal with this rn*
+                                    *I already ga the concept of @property* 
+
+                        < MDN Using CSS custom properties<
+
+                                custom properties are access using var( ) 
+                                var( --primary-color);
+                                complex web often have repeated css value
+                                since it not an easy to  change one by one .
+                                define in a place and reference , by that it's more easier to work with,
+                                and also good readable .
+
+                                define using --
+                                @property allow more control .
+
+                                declaring custom properties
+
+                                    two dash as prefix or by @properties
+
+                                prefix of two dashes .
+                                    --property-name, and property value . (can be valid css value )
+                                    --main-bg-color
+
+                                --main-bg-color: brown;
+
+                                section {
+                                    --main-bg-color: brown;
+                                }
+                                // scope for section
+                                :root {
+                                    --main-bg-color: brown;
+                                }
+                                // can be reference globally
+
+
+                                using @property
+
+                                    more expressive .
+                                    @property --logo-color{
+                                        syntax : "<color>";
+                                        inherits:false;
+                                        initial-value: #c0ffee
+                                    }
+                                    
+                                
+                                > MDN . Css properties and value API >
+                                    part of the css houdini
+                                        allow developer to explicity define their css custom properties
+                                        a group of API that give developer direct accept to CSS object model.
+                                            CSSOM : api set allow the manipulation of css through javascript
+                                            DOM but CSS .
+                                    Advantage of houdini
+                                            faster parse time than using javascript .
+                                            Browser parse the cssom , layout - paint - composite processes are repeated for javascript Styles updates.
+                                            houdini doesn't wait to crete rendering cycle to be complete .
+                                            include in that first circle ,
+                                            renderable , understandable styles. houdini provide object-based api  feature is worklet . (secure HTTPS only)
+                                            
+                                                >MDN worklet<
+                                                    light weight of web worker  and give access to low - level part of the rendering pipeline.
+                                                    
+                                                    >MDN web Worker<
+                                                            Web Worker make it possible to run a script operation in background thread .
+                                                            a background thread seperate from main execution of web application .
+                                                            the Advantage , laborious processing can be performed in a seperate thread . 
+                                                            UI run without being blocked .
+
+                                                    >Concepts and usage<
+                                                            worker is a object created using a constructor . Worker( ) that runnnn a named javascript file.
+                                                            containning the code that run in the worker thread .
+
+                                                            set of function , almost run any code inside a worker . excpetion can't  directly manipulate DOM inside a worker .
+                                                            
+                                                            Data sent between workers and main thread via a system of messages. bothside send message through the postMessage( )
+                                                            respound message via the onmessage event handler .
+                                                            data is copy rather than shared .
+
+                                                            worker may spawn new worker as long as those are hosted within the same origin as the parent page.
+
+                                                            worker can make network request using fetch ( ) or XMLHttpRequst api.
+
+                                                            
+                                                            Worker types
+
+                                                                Dedicated workers
+                                                                    utalized by single script .  
+                                                                shared workers
+                                                                    can be utalized by multiple scripts running in different windows. 
+                                                                Service workers 
+                                                                    act as proxy server 
+
+                                                            Worker Contexts 
+                                                                window is not directly available to workers .
+                                                                    dedicatedWorkerGlobalScope for delicated workers 
+                                                                    SharedWorkerGlobalScope for shared workers 
+                                                                    Service Worker for service workers 
+                                                    <MDN worklet<
+
+                                                            lightweight of web workers .
+                                                                audio / animation / layout / sharedstorage
+
+                                                    <MDN houdini <
+
+                                                            with worklet ,can create modular css single import .
+
+                                                            Advantage of houdini
+                                                                
+                                                        *I am going back to mdn css tingy*
+
+    <deveoper.chrome<                           
+                
+
+
+
+
+                                            
+
+                                    
+                                
+                                

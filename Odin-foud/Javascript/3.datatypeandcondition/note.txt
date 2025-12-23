@@ -1,0 +1,681 @@
+The most common data type 
+
+> javascript.info >
+    DataType
+
+Javascript always of a certain type .
+8 basic data type
+we can put any DataType into variable
+
+Number
+
+    represent both integer and float.
+
+    special value   infinity , -infinity and nan
+
+    alert(1/0); //infinity
+    alert(infinity); // infinity
+    alert ( "not a number "/2); //infinity
+
+    Nan is sticky,
+
+    any numerical operation to nan return nan
+    nan+1 // Nan
+    3 * Nan// Nan
+    "not a number"/(2-1)//Nan
+
+    Mathematical operations are safe
+        at worst NAN ,
+
+    BigInt
+
+        in JS number can't be safely represent integer larger then 2^53 - 1 || -2^53-1
+        can store precisely up to 1.7976931348623157 * 10^308
+        outside the scope , it occr precision error .
+
+        BigInt added to represent integer of arbitary length.
+        BigInt value is created by appending n to the end .
+
+    String
+
+        must be surrounded by quote.
+            double      quote " "
+            single      quote ' '
+            backtick    quote ` `|| extended functionality . wrapping them in  $ { }
+
+    Boolean
+
+        logical type
+
+            have 2 value , true and false.
+            
+            let nameFieldChecked = true; // yes, name field is checked
+            let ageFieldChecked = false; // no, age field is not checked
+
+            also an result of comparison.
+
+            let isGreater = 4 > 1 ;
+            return true since 4 is > 1 .
+
+    Null value
+
+        does not belong to any data type .
+        null just mean nothing , empty or unknown value..
+
+    undefined value
+
+            it makes a type of it's own ,like null
+            undefined mean value is not assigned .
+            if variable is decalred but not assigned a value .it's become undefined.
+            assignning undefin to defined variable is possible but not recommeded.
+
+
+    Objects and Symbols
+
+            objects are called primitive , it can contains single thing .(be it string or whatever)
+            object are used to store collection of data and complex entities.
+            Symbol is used to create unique identifier for object.
+
+    typeof Operator
+
+            return the type of opreand .
+            return the type of opreand in string .
+
+        the typeof ( x ) syntax 
+        parenthesis is a part of groupping.
+        
+<theodinproject<
+
+>Mdn>
+
+        Handling text - string in Javascript
+
+            Power of words.
+
+                large part of how we communicate
+                string manipulation
+
+        Declaration of string
+
+            const test = " this is a string's string "        
+
+        single quote / double quote / backticks 
+            template literal.
+                ^ can embed javascript in them  
+
+        Embedding Javascript
+
+            `hello ${test}`
+            `${first}${last}`
+
+        concatenation   in context
+
+            using "+"
+            console.log(first + " , " +last )
+            console.log(`${first}${last}`) 
+
+        Including expression in string
+
+            `the string ${first} . it's ${1+2}%`
+
+        Multiple string
+
+                it respect the line break in source code. 
+                so we can write multiple spam string
+                 with no \n || new line 
+                 
+        Including quote in string
+
+                "how'r u"
+                'the title of the move is "happy ever" . '
+                 
+        Number vs String
+
+                when we concatenate Number and string is fairly well defined .
+                browser convert number to the string and concatenate the two string.
+
+                Number() function convert anything to number if it can.
+                String() function convert to string if it can,
+                  
+>Javascript string method>
+
+            length property return length of the string.
+            test = "qwerty"
+            test.length || return 6
+
+        Extraccting string Characters
+
+            at(position)
+        charAt(position)
+    charCodeAt(position)
+            property access [ ] in array.
+
+        Javascript String charAt()
+
+                CharAt() method return the specific idex (position) in a string.
+
+        Javascript String charCodeAt
+
+                charCodeAt() method return the code of the Characters at specific index position in a string
+        it return utfc-16 code at (0 to 65535)
+
+
+        Javascript string codePointAt()
+
+                get code point value at the position in a string.
+
+        Javascript string At()
+
+                get the (index) letter of the string.
+
+>MDN |string >
+
+        String 
+                string object is used to represent and manipulate a sequence of Characters
+
+                are useful for holding data that can be represented in text form. .length to check on string . + and += to concatenate . 
+
+            creating String
+
+                can be created as Primitive , string primitive and string objectshare many behaviour.
+
+            Characters access
+
+                2 ways to access an individual Character in a string. 
+                charAt() method . "cat".charAt(1)
+                numerical index. "cat"[1]
+
+        Comparing string
+
+                    Use the [ > and < ] to compare string
+
+                    ===
+                    ==
+                    also case sensitive .
+
+                    common way to compae string are by chaing upper and lowers . and neither robust .
+
+        
+        
+            A local-aware and robust soultion
+
+                    to use Intl.Collector API 
+                    localeCompare() method
+                    with sensitivity option set to accent / base 
+
+
+            String primitive and String object
+
+                    Javascript distinguished between string object and string primitive .
+
+                Primitive
+                    string lteral  ( denoted by double or single quote )  and string return from string call in non-constructor context (without using new keyword )
+                when method invoke on a primitive string, property look up occr ,
+                JS wrap the string primitive 
+                call the method 
+                perform the property lookup on warpper object .
+
+            
+                string primitive and object behave different in eval() 
+                    new (2+2) // return string2+2
+                    (2+2)   // return number 4
+
+                    string object can be convert into primitive using valueOf()
+
+                String coercion
+
+                    build in operation expect string coerce to string..
+                    number and BigInt into toString(10)  
+                    symbol throw typeerror
+
+                constructor
+
+>javascript.info>
+
+                comparison
+                a > b , a < b
+                a >= b , a <= b 
+                a == b 
+                a != b 
+            
+                Boolean is result 
+                true
+                false
+
+            String comparison
+
+                javascript use so call lexicographical order.
+                the algorithm to compare two string is simple .
+
+                    Compare the first Character of both string
+                    if the first char of string is isGreater or less than the other , we are done .
+                    if same compare second character 
+                    repeat till the end of either  string.
+                    if both are same length , then they are equal.
+                not a real dictionary but in unicode order.
+
+            comparison of different types.
+
+               Javascript convert the values to number .
+               '2' > 1 || true .
+               true = 1 || false = 0
+
+            A funny consequence 
+
+                two value are equal
+                a =0    || true 
+                b = "0" || false
+                a == b  || true 
+            
+            == (a regular equality check ) can't different from 0 to false .
+            since == convert to number ,
+
+            === ( strit equality check) the equality without type conversion.
+            a === b
+            != 
+            !==
+
+
+            comparison null and undefined. 
+                null !== undefined
+                null == undefined
+
+            when we conver null and undefinedto number
+                null become 0 
+                undefined become NAN 
+                
+            Strange result with null vs 0
+
+                    null > 0 || false
+                    null == 0|| false
+                    null >= 0|| true
+                    
+
+            An incomparable undefined .
+
+                    undefined should not be compare to otherr value.
+                    undefined only to equal null or undefined.
+
+> Javascript.info >
+
+
+                    local Operator
+                    || or ,
+                    && AND,
+                    !  not
+                    ?? Nullish coalesing
+
+
+                OR  represented by ||
+                    or in classical programming is + true return true otherwise false. 
+                    in javascript more trickky and powerful. 
+                    true / true = true 
+                    true / false = true
+                    false / true = true 
+                    false / false = false .
+
+                    or Find it first Truthy value .
+
+                    result = value1 || value2 || value3 ;
+
+                    the OR opreand do this following .
+                     evaluate opreand from left to right
+                     for each opreand it convert into boolean , if true , stop evaluation and return the original value of that opreand .
+                     if all opreand are evaluated and all are false , return the last opreand
+
+                   1. leading into interesting usaged compare to classical boolean OR .
+
+                    like if a = ""
+                            b = ""
+                            c = ""
+                            d ="something"
+                        a||b||c||"nothing" /-/ will return "nothing"
+                        a||b||c||d||"nothing" /-/ will return "something"
+
+                    2. short-circuit evaluation
+
+                            process  it's argument  || processes till the first  truthy .
+                            then the value is returned immediately .without touching other argument
+                            expression with a side effect .
+                    
+                AND represented by && 
+                    and in classical programming return true if both are true . unless false .
+
+                        in JS 
+                            and find the first falsy value .
+                             evaluate left to right
+                             convert into boolean, if opreand is falsy ,stop and  return the original value .
+                             AND return first falsy , or last value if no falsy found .
+
+                        && have higher precedence then ||
+
+
+                        !not 
+                            translate true to false .
+
+>MDN >
+
+                Making decision in your code -- conditional .
+
+                        conditional stagement allow us making decision .
+
+                    if-else statement 
+                        Basic if else statement
+                            if ( condition ) {
+                                //code block 
+                            } else { 
+                                //code block 
+                            }
+                        if keyword followed by some parenthesis  
+                        inside the ( ) condition to test . typically a comparison
+                        if true , the code block return .
+                        esle 
+                        only return else if the comaprison is false .
+
+
+                    else-if statement
+                        when we have more then two 
+
+                        if { }
+                        else if{ }
+                        else{}
+
+
+                    Nesting if else 
+                        perfectly legal to add if else into another if else .
+                        if () {
+                            if (){}
+                            else {}
+                        }
+
+                    logical operator : AND OR NOT  to test multiple without writing nested if else 
+
+                        && allow to chain together two or more .
+                        all of them have to evaluate true for whole expression to return true .
+                        || allow to  chain two or more 
+                        one or mor have to evaluate true for whole expression to return true.
+                    
+                    &&
+                        if(condition && condition){
+                            //run code block
+                        }
+                        else  {
+                            // run this block
+                        }
+
+                    OR 
+                        if ( condition || condition){
+                            //run true code 
+                        }
+                        else {
+                            // run this code 
+                        }
+
+                    
+                Switch statement
+
+                        if statement do the job for condition in multiple chocies .
+                        switch statement come .
+                        switch ( ) {
+                        
+                            case chocie1:
+                            //run this code 
+                            break;
+
+                            case chocie2:
+                            //run_this_code
+                            break;
+
+                            case chocie3:
+                            //run_this_code
+                            break;
+
+                            default
+                            // just run this code .
+                            break;
+                        
+                        } 
+
+                    Switch followed by set of parenthesis
+                    expression of value inside the parenthesis
+                    case followed by choice  : expression could be followed by a colun :
+                    break followed by a semicolumn . it stop the code and prevent from moving to any other code below the switch statement
+                    as many other as u like
+                    default . no choice match it come here.
+
+                    default option are not a must but when no option matching cases  are included plan to deal with unknown .
+
+                    const select = document.querySelector("select");
+                    const para = document.querySelector("p");
+                    function setWeather( ) {
+                        const choice = select.value;
+
+                        switch(choice){
+                            case = " sunny ":
+                            para.textContent = "text";
+                            break;
+
+                            case = " snowing ":
+                            para.textContent = "text";
+                            break;
+
+                            case = " overcast ":
+                            para.textContent = "text";
+                            break;
+
+                            default:
+                            para.textContent = " ";
+                            break;
+                        }
+
+                    }
+
+
+                    Ternary operator 
+                            one final bit of syntax , small bit of syntax that test condition and return one value / expression 
+                            less than if .... else 
+
+                        condition ? run this code : run this code instead 
+                        const greeting = isBirthday ? "HBD - " : "not ur bd "
+
+                    Ternary operator example 
+
+                            more than setting variables. run function , code lines .
+>Javascript.info>
+
+                    Conditional branching: if , ?
+
+                        perform different based on different condition.  
+                        we can use if statement or ? operator
+
+                    The "if" statement 
+                        if true,the if statement evaluate a condition in parenthesis.
+                        let year = prompt("curent year"); //2025
+                        if (year = 2025) alert ("correct");
+
+                        if we want to put more then enough 1 line . we need to wrap with { }
+                        let year = prompt("current year"); //2025
+                        if ( year = 2025) {
+                            alert ("yes');
+                            alert('yes :confirmed ');
+                        }
+
+                    Boolean conversion
+
+                            >Type conversion>
+
+                                                example > alert convert any value to string  to show it .
+
+                                                String conversion
+
+                                                    obvious false >> "false"
+                                                    obvious true >> "true"
+                                                Numberic conversion
+                                                    it happen automatically in Mathematical function and expression
+                                                     when division / to non - number 
+                                                    alert ("6" / "12"); // return 3 since string are converted to number .
+                                                        we can use Number(value) to convert a value to a number.
+
+                                                        let str = " 123"
+                                                        alert (typeof str); // string
+                                                        let num = Number (str)
+                                                        alert (typeof str); // number
+
+                                                    explicit conversion 
+                                                       usually required  when we read value from string based . but expect a number .
+                                                       if the string is not valid number . result of it is NaN.
+
+                                                    let age = Number ;
+                                                    alert(age); // NaN
+
+                                                numeric conversion rule  
+                                                value           become
+                                                undefined       NaN
+                                                null            0
+                                                true and false  1 and 0
+                                                string          white space included , empty string is 0
+
+
+                                            Boolean conversion
+                                                boolean is simplest conversation .
+                                                value that are intuitively empty = 0.
+                                                empty strring , null , undefined , NAN become false .
+                                                other become true .
+
+> Javascript.info >
+
+                    the "Switch" statement
+
+                    switch statement can replace multiple if checks.
+                    have one or more case and optional default
+                    switch(x){
+                        case value1:
+                        ...
+                        [break]
+
+                        case value2:
+                        ...
+                        [break]
+
+                        default:
+                        ...
+                        [break]
+                    }
+
+
+                        the value of x is check for strict equality. case by case .
+                        if the equality is found , switch starts to execute the code from corresponding case ,untail nearest break.or end of switch
+                        if no case match default (if it exists ) executed.
+
+                        let a = 2+2 ;
+
+                        switch (a){
+                            case 3:
+                            alert("toosmall");
+                            break;
+
+                            case 4:
+                            alert("exectly");
+                            break;
+
+                            case 5:
+                            alert("too big")
+                            break;
+
+                            default:
+                            alert("I do not know such values ");
+                        }
+                                                
+                        any expression can be switch/case 
+                        switch and case allow arbitary expressions .
+
+                        let a = "1";
+                        let b = 0;
+
+                        switch (+a) {
+                            case b +1 :
+                            alert("this runs , because +a is 1 , exectly equals b+1");
+                            break;
+
+                            default:
+                            alert("this doesn't run");
+                        }
+
+
+                        grouping of "case"
+
+
+                        several variants of case which share the same code can be grouped.
+                        such as case 3 and case 5 run the same code .
+                        case 5 rerun the case 3.
+                        
+
+                        this is doable 
+
+                        switch (a){
+                            case 3:case 5:                            
+                            //code to run;
+                            break;
+
+                            case 4:
+                            //code to run
+                            break;
+
+                            default:
+                            //code to run
+                            break;
+                        }
+
+                        Type matters 
+
+                            equality check is always strict, 
+
+                        if (browser = "edge"){
+                            alert( "You've got the Edge!" );
+                            break;
+                        }else if (browser = "chrome"){
+                            alert( "You've got the Edge!" );
+                            break;
+                        }if (browser = "firefox"){
+                            alert( "You've got the Edge!" );
+                            break;
+                        }else 
+                        {
+                            alert("hope all fine")
+                        }
+
+
+                        if (browser == 'edge'){
+                            alert ('edge')
+                        }else if (browser == 'chrome'||browser == 'safari'||browser == 'firefox'||browser == 'opera') 
+                        {
+                            alert ('we support')
+                        }else{
+                            alert('look ok')
+                        } 
+
+
+                                
+
+                        
+
+
+                       
+
+                        
+
+                    
+
+                
+
+
+
+            
+
+
+
+        
+
+
+             
+            
